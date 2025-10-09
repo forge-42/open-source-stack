@@ -72,8 +72,8 @@ importers:
         specifier: ^5.1.26
         version: 5.1.26
       open-source-stack:
-        specifier: workspace:*
-        version: link:../../packages/open-source-stack
+        specifier: 1.1.2
+        version: 1.1.2
       react:
         specifier: ^19.1.0
         version: 19.1.0
@@ -118,8 +118,8 @@ importers:
         specifier: ^5.1.26
         version: 5.1.26
       open-source-stack:
-        specifier: workspace:*
-        version: link:../../packages/open-source-stack
+        specifier: 1.1.2
+        version: 1.1.2
       react:
         specifier: ^19.1.0
         version: 19.1.0
@@ -2941,6 +2941,9 @@ packages:
   onetime@5.1.2:
     resolution: {integrity: sha512-kbpaSSGJTWdAY5KPVeMOKXSrPtr8C8C7wodJbcsd51jRnmD+GZu8Y0VoU6Dm5Z4vWr0Ig/1NKuWRKf7j5aaYSg==}
     engines: {node: '>=6'}
+
+  open-source-stack@1.1.2:
+    resolution: {integrity: sha512-T7t1Bu6GpXNp74nEufTgDdeDebloRMkVQf5GtysE8Hr4lIiOxDru7F3oSUB9Ajao+rLeNHkhM0Bot1KVFQsxvQ==}
 
   open@8.4.2:
     resolution: {integrity: sha512-7x81NCL719oNbsq/3mh+hVrAWmFuEYUqrq/Iw3kUzH8ReypT9QQ0BLoJS7/G9k6N81XjW4qHWtjWwe/9eLy1EQ==}
@@ -6668,6 +6671,8 @@ snapshots:
   onetime@5.1.2:
     dependencies:
       mimic-fn: 2.1.0
+
+  open-source-stack@1.1.2: {}
 
   open@8.4.2:
     dependencies:
