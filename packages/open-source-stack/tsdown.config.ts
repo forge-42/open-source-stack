@@ -5,6 +5,7 @@ export default defineConfig({
 	sourcemap: true,
 	dts: true,
 	minify: false,
+	clean: false,
 	format: ["esm", "cjs"],
 	outDir: "dist",
 })
