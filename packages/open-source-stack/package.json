@@ -22,15 +22,13 @@
 		}
 	},
 	"scripts": {
-		"test": "vitest run",
+		"build": "tsdown src/index.ts",
+		"prepublishOnly": "pnpm run build && pnpm run test:exports",
+		"test:unit": "vitest run --passWithNoTests",
 		"test:cov": "vitest run --coverage",
-		"postbuild": "pnpm run check:exports",
-		"build": "tsdown src/index.ts --config tsdown.config.ts --clean",
-		"dev": "tsdown src/index.ts --config tsdown.config.ts --watch",
-		"prepublishOnly": "pnpm run build",
-		"typecheck": "tsc",
-		"validate": "pnpm run check && pnpm run typecheck && pnpm run test",
-		"check:exports": "attw --pack ."
+		"test:types": "tsc",
+		"test:publint": "publint --strict",
+		"test:exports": "attw --pack ."
 	},
 	"author": "",
 	"license": "MIT",
@@ -49,10 +47,10 @@
 	"devDependencies": {
 		"@arethetypeswrong/cli": "^0.17.4",
 		"@changesets/cli": "^2.29.0",
-		"@types/node": "^20.17.30",
+		"@types/node": "22.14.1",
 		"@vitest/coverage-v8": "^3.1.1",
 		"happy-dom": "^17.4.4",
-		"tsdown": "^0.9.1",
+		"tsdown": "^0.15.6",
 		"typescript": "^5.8.3",
 		"vitest": "^3.1.1"
 	}

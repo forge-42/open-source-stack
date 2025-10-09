@@ -29,6 +29,7 @@ Build your own open-source project today! 🚀
 
 ## Features
 
+- **NX workflows and caching** - Use the power of NX to manage your monorepo and speed up your builds with caching.
 - **ESM/CJS ready** - Write your code in TypeScript and publish it as ESM and CJS with 0 configuration.
 - **Are The types wrong? ready** - Passes all the checks for typings on https://arethetypeswrong.github.io/ by default.
 - **ESM/CJS test apps setup** - Test your package in both ESM and CJS environments already setup for you.
@@ -51,9 +52,33 @@ Build your own open-source project today! 🚀
 10. Allow GitHub Actions to create and approve pull requests. (Settings -> Actions -> Workflow permissions)
 11. Start coding!
 
+## Development
+
+To start developing your package, run the following command:
+
+```bash
+pnpm run dev
+```
+
+This will start the watch mode for your package and build it on every change.
+
+Then you can test your package in the test-apps folder.
+
+Pick one of the test apps and run the following commands:
+
+```bash
+cd test-apps/react-router-esm
+
+pnpm run dev
+```
+
+If you want to add more packages, don't forget to add them to the `overrides` section in the root `package.json`.
+
+Also, if you want to add more test-apps using the latest version of the package instead of `workspace:*` in the dependencies is recommended.
+
 ## Scripts
 
 - `pnpm run build` - Build the package(s).
 - `pnpm run test` - Run the tests.
 - `pnpm run check` - Lint the code.
-- `pnpm run dev` - Start the package(s) and ESM/CJS test app in watch mode for development.
+- `pnpm run dev` - Start the package(s) watch mode.
