@@ -50,11 +50,7 @@
 		"node": ">=20.0.0"
 	},
 	"nx": {
-		"includedScripts": [
-			"test:unused",
-			"test:deps",
-			"check"
-		]
+		"includedScripts": ["test:unused", "test:deps", "check"]
 	},
 	"overrides": {
 		"open-source-stack": "workspace:*"

@@ -4,20 +4,9 @@
 	"useInferencePlugins": false,
 	"parallel": 5,
 	"namedInputs": {
-		"sharedGlobals": [
-			"{workspaceRoot}/package.json",
-			"{workspaceRoot}/tsconfig.json",
-			"{workspaceRoot}/biome.json"
-		],
-		"default": [
-			"sharedGlobals",
-			"{projectRoot}/**/*",
-			"!{projectRoot}/**/*.md"
-		],
-		"production": [
-			"default",
-			"!{projectRoot}/tests/**/*"
-		]
+		"sharedGlobals": ["{workspaceRoot}/package.json", "{workspaceRoot}/tsconfig.json", "{workspaceRoot}/biome.json"],
+		"default": ["sharedGlobals", "{projectRoot}/**/*", "!{projectRoot}/**/*.md"],
+		"production": ["default", "!{projectRoot}/tests/**/*"]
 	},
 	"targetDefaults": {
 		"check": {
@@ -25,58 +14,32 @@
 		},
 		"test:unit": {
 			"cache": true,
-			"dependsOn": [
-				"^build"
-			],
-			"inputs": [
-				"default",
-				"^production"
-			]
+			"dependsOn": ["^build"],
+			"inputs": ["default", "^production"]
 		},
 		"test:types": {
 			"cache": true,
-			"dependsOn": [
-				"^build"
-			],
-			"inputs": [
-				"default",
-				"^production"
-			]
+			"dependsOn": ["^build"],
+			"inputs": ["default", "^production"]
 		},
 		"test:publint": {
 			"cache": true,
-			"dependsOn": [
-				"build"
-			],
-			"inputs": [
-				"production"
-			]
+			"dependsOn": ["build"],
+			"inputs": ["production"]
 		},
 		"build": {
 			"cache": true,
-			"dependsOn": [
-				"^build"
-			],
-			"inputs": [
-				"production",
-				"^production"
-			],
-			"outputs": [
-				"{projectRoot}/build",
-				"{projectRoot}/dist"
-			]
+			"dependsOn": ["^build"],
+			"inputs": ["production", "^production"],
+			"outputs": ["{projectRoot}/build", "{projectRoot}/dist"]
 		},
 		"test:unused": {
 			"cache": true,
-			"inputs": [
-				"{workspaceRoot}/**/*"
-			]
+			"inputs": ["{workspaceRoot}/**/*"]
 		},
 		"test:deps": {
 			"cache": true,
-			"inputs": [
-				"{workspaceRoot}/**/package.json"
-			]
+			"inputs": ["{workspaceRoot}/**/package.json"]
 		}
 	}
 }
